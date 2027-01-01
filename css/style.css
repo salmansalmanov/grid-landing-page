@@ -12,9 +12,10 @@
 :root {
   /* Color */
   --bg-color: hsl(228, 100%, 60%);
+  --border-color: hsl(220, 100%, 64%);
 
   /* Border */
-  --border-bottom: 1px solid hsl(220, 100%, 64%);
+  --border-bottom: 1px solid var(--border-color);
 }
 
 /* Common Styles */
@@ -22,6 +23,7 @@ body {
   background-color: var(--bg-color);
   color: hsl(0, 0%, 100%);
   font-family: "Inter", sans-serif;
+  min-height: 100vh;
 }
 
 /* Mobile Design */
@@ -150,4 +152,53 @@ body:has(.menu[open])::before {
 .site-footer {
   padding: 20px;
   font-size: 13px;
+}
+
+/* Desktop Design */
+@media screen and (min-width: 400px) {
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .list {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: calc(75% - 1px);
+    height: calc(100vh - 100% - 1px);
+    margin: 0;
+    padding: 24px;
+    list-style: none;
+    text-align: center;
+    background-color: var(--bg-color);
+  }
+
+  .grid {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: repeat(2, minmax(300px, 1fr));
+  }
+
+  .info {
+    grid-row: span 2;
+    height: auto;
+    border-right: 1px solid var(--border-color);
+  }
+
+  .stat-info {
+    height: auto;
+    border-right: 1px solid var(--border-color);
+  }
+
+  .stat-info:hover,
+  .stat-info:focus-within {
+    background-color: hsl(228, 100%, 65%);
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .site-footer {
+    max-height: 200px;
+  }
 }
